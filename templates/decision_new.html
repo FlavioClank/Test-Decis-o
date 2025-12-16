@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-8">
+    <div class="p-4 rounded-4 glass shadow-sm">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h2 class="mb-1">Decisão em 2 minutos</h2>
+          <p class="text-muted mb-0">Responda rápido. Você vai receber <b>uma recomendação clara</b> + um plano simples.</p>
+        </div>
+        <span class="badge text-bg-dark pill">⏱️ 2 min</span>
+      </div>
+
+      <hr class="my-4">
+
+      <form method="post" class="vstack gap-3">
+        <div>
+          <label class="form-label">1) Qual decisão você precisa tomar?</label>
+          <input class="form-control form-control-lg" name="title" placeholder="Ex: Aceito esse emprego? Compro esse carro? Começo esse projeto?" required />
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">2) Pra quando você precisa decidir?</label>
+            <select class="form-select" name="deadline">
+              <option value="today">Hoje</option>
+              <option value="3d">Em até 3 dias</option>
+              <option value="7d" selected>Em até 7 dias</option>
+              <option value="30d">Em até 30 dias</option>
+              <option value="none">Sem prazo</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">3) O que você mais quer evitar?</label>
+            <select class="form-select" name="avoid">
+              <option value="money">Perder dinheiro</option>
+              <option value="time" selected>Perder tempo</option>
+              <option value="regret">Arrependimento</option>
+              <option value="conflict">Conflito com alguém</option>
+              <option value="stress">Estresse/ansiedade</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">4) Essa decisão é reversível?</label>
+            <select class="form-select" name="reversible">
+              <option value="easy" selected>Sim, fácil de desfazer</option>
+              <option value="cost">Sim, mas custa caro</option>
+              <option value="no">Não (difícil de voltar atrás)</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">5) Você tem informação suficiente?</label>
+            <select class="form-select" name="info">
+              <option value="yes">Sim</option>
+              <option value="some" selected>Mais ou menos</option>
+              <option value="no">Não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">6) Depende de outra pessoa?</label>
+            <select class="form-select" name="depends">
+              <option value="no" selected>Não</option>
+              <option value="yes">Sim</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-2">
+          <button class="btn btn-dark btn-lg pill" type="submit">Gerar recomendação</button>
+          <a class="btn btn-outline-dark btn-lg pill" href="{{ url_for('index') }}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

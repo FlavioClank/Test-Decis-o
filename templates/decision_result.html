@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Resultado</h2>
+    <p class="muted"><b>Decisão:</b> {{ d["title"] }}</p>
+
+    <div class="card" style="background:#f9f9f9; margin-top:12px;">
+      <h1 style="margin-bottom:6px;">{{ d["recommendation"] }}</h1>
+      <p class="muted" style="margin-top:0;">{{ d["reason"] }}</p>
+      <hr style="border:0; border-top:1px solid #e5e5e5; margin: 14px 0;">
+      <h3 style="margin:0 0 6px;">Próximo passo (faça hoje)</h3>
+      <p style="margin:0;">{{ d["next_step"] }}</p>
+    </div>
+
+    <div class="row" style="margin-top:14px;">
+      <a class="btn" href="{{ url_for('decision_new') }}">Nova decisão</a>
+      <a class="btn secondary" href="{{ url_for('history') }}">Ver histórico</a>
+    </div>
+  </div>
+{% endblock %}

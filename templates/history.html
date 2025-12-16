@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Histórico</h2>
+    <p class="muted">Até 200 últimas decisões.</p>
+
+    {% if not rows %}
+      <p>Nenhuma decisão salva ainda.</p>
+      <a class="btn" href="{{ url_for('decision_new') }}">Criar a primeira</a>
+    {% else %}
+      <div style="display:grid; gap:10px; margin-top:12px;">
+        {% for r in rows %}
+          <div class="card" style="background:#fafafa;">
+            <div class="muted" style="font-size:12px;">{{ r["created_at"] }}</div>
+            <div><b>{{ r["title"] }}</b></div>
+            <div class="muted">{{ r["recommendation"] }}</div>
+            <div style="margin-top:8px;">
+              <a class="btn secondary" href="{{ url_for('decision_result', decision_id=r['id']) }}">Ver</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

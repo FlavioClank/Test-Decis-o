@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h1>Entrar</h1>
+    <p class="muted">Use o acesso de teste: <b>admin@gmail.com</b> / <b>admin</b></p>
+    <form method="post" class="row">
+      <div style="flex:1; min-width:240px;">
+        <label>Email</label>
+        <input name="email" type="email" placeholder="admin@gmail.com" required />
+      </div>
+      <div style="flex:1; min-width:240px;">
+        <label>Senha</label>
+        <input name="password" type="password" placeholder="admin" required />
+      </div>
+      <div style="width:100%;">
+        <button class="btn" type="submit">Entrar</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
